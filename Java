@@ -1,0 +1,134 @@
+class Student {
+    private int rollNumber;
+    private String name;
+    private String course;
+    private double marks;
+    private char grade;   bm //
+
+    // Setter methods
+    public void setRollNumber(int rollNumber) { this.rollNumber = rollNumber; }
+    public void setName(String name) { this.name = name; }
+    public void setCourse(String course) { this.course = course; }
+    public void setMarks(double marks) {
+        this.marks = marks;
+        this.grade = calculateGrade(marks);
+    }
+
+    // Method to calculate grade
+    private char calculateGrade(double marks) {
+        if (marks >= 90) return 'A';
+        else if (marks >= 80) return 'B';
+        else if (marks >= 70) return 'C';
+        else if (marks >= 60) return 'D';
+        else return 'F';
+    }
+
+    // Method to display student details
+    public void displayStudent() {
+        System.out.println("Roll Number: " + rollNumber);
+        System.out.println("Name       : " + name);
+        System.out.println("Course     : " + course);
+        System.out.println("Marks      : " + marks);
+        System.out.println("Grade      : " + grade);
+        System.out.println("---------------------------");
+    }
+}
+
+
+ Task 2: Adding Students to Array
+Copy code
+import java.util.Scanner;
+
+public class Task2 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        Student[] students = new Student[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEnter details for Student " + (i + 1));
+            Student s = new Student();
+
+            System.out.print("Roll Number: ");
+            s.setRollNumber(sc.nextInt());
+            sc.nextLine(); // consume newline
+
+            System.out.print("Name: ");
+            s.setName(sc.nextLine());
+
+            System.out.print("Course: ");
+            s.setCourse(sc.nextLine());
+
+            System.out.print("Marks: ");
+            s.setMarks(sc.nextDouble());
+            sc.nextLine(); // consume newline
+
+            students[i] = s;
+            System.out.println("Student added successfully!");
+        }
+
+        sc.close();
+    }
+}
+
+
+ Task 3: Display All Students
+Copy code
+import java.util.Scanner;
+
+public class Task3 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        Student[] students = new Student[n];
+
+        // Input student data
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEnter details for Student " + (i + 1));
+            Student s = new Student();
+
+            System.out.print("Roll Number: ");
+            s.setRollNumber(sc.nextInt());
+            sc.nextLine(); // consume newline
+
+            System.out.print("Name: ");
+            s.setName(sc.nextLine());
+
+            System.out.print("Course: ");
+            s.setCourse(sc.nextLine());
+
+            System.out.print("Marks: ");
+            s.setMarks(sc.nextDouble());
+            sc.nextLine(); // consume newline
+
+            students[i] = s;
+        }
+
+        // Display student records
+        System.out.println("\n--- Student Records ---");
+        if (n == 0) {
+            System.out.println("No records available.");
+        } else {
+            for (int i = 0; i < n; i++) {
+                students[i].displayStudent();
+            }
+        }
+
+        sc.close();
+    }
+}
+
+
+Test Cases
+Roll No	Name	Course	Marks	Expected Grade
+1	Alice	Math	95	A
+2	Bob	Science	82	B
+3	Charlie	History	68	D
